@@ -29,8 +29,8 @@ jobs:
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
-          # Change this to your build output folder (e.g., "dist", "build", or "public")
-          path: ./build
+          # Vite builds the web/ workspace to web/build
+          path: ./web/build
 
   deploy:
     needs: build
