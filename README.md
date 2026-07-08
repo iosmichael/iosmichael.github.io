@@ -1,9 +1,10 @@
 # Personal Website
 
-Personal website built with **TypeScript + React + Vite**. The frontend lives in
-[`web/`](./web); the repository root is a thin npm workspace that delegates to it.
+Personal website built with **TypeScript + React + Vite + Tailwind CSS v4**. The
+frontend lives in [`web/`](./web); the repository root is a thin npm workspace that
+delegates to it. Design system: see [`web/DESIGN.md`](./web/DESIGN.md) and
+[`web/PRODUCT.md`](./web/PRODUCT.md).
 
-Original design: https://www.figma.com/design/Ht966c6mLziNihA7g8WV3R/Personal-Website-Design
 
 ## Project layout
 

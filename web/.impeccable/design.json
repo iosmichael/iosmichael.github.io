@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-07-07",
+  "title": "Design System: Chelsey Huang",
+  "extensions": {
+    "colorMeta": {
+      "vermilion": { "role": "primary", "displayName": "Vermilion", "canonical": "oklch(0.635 0.208 33)", "tonalRamp": ["oklch(0.22 0.09 33)", "oklch(0.33 0.13 33)", "oklch(0.43 0.17 33)", "oklch(0.53 0.20 33)", "oklch(0.635 0.208 33)", "oklch(0.73 0.16 33)", "oklch(0.83 0.10 33)", "oklch(0.94 0.04 33)"] },
+      "vermilion-deep": { "role": "primary", "displayName": "Vermilion Deep", "canonical": "oklch(0.57 0.20 32)" },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "oklch(0.205 0.004 60)", "tonalRamp": ["oklch(0.15 0.004 60)", "oklch(0.205 0.004 60)", "oklch(0.30 0.004 60)", "oklch(0.42 0.005 60)", "oklch(0.55 0.006 60)", "oklch(0.70 0.005 60)", "oklch(0.85 0.004 60)", "oklch(0.96 0.002 60)"] },
+      "ink-soft": { "role": "neutral", "displayName": "Ink Soft", "canonical": "oklch(0.44 0.006 70)" },
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "oklch(0.985 0.001 60)" },
+      "surface": { "role": "neutral", "displayName": "Surface", "canonical": "oklch(0.955 0.002 60)" },
+      "line": { "role": "neutral", "displayName": "Line", "canonical": "oklch(0.905 0.003 60)" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero statement and one or two section anchors only; where Smiley Sans / 得意黑 earns its keep, especially in 中文." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles. MiSans bold, tight." },
+      "title": { "displayName": "Title", "purpose": "Card and sub-section titles." },
+      "body": { "displayName": "Body", "purpose": "Prose. 65–75ch Latin measure; extra line-height for 中文." },
+      "label": { "displayName": "Label", "purpose": "Metadata, tags, nav. Sentence case, never tracked-uppercase eyebrows." }
+    },
+    "shadows": [
+      { "name": "lift", "value": "0 8px 32px -8px rgba(25,24,23,0.14)", "purpose": "Hover lift on interactive cards and media tiles. Never at rest." },
+      { "name": "accent-glow", "value": "0 10px 30px -10px rgba(238,77,42,0.45)", "purpose": "Soft glow under the primary vermilion CTA so it reads as a physical button." }
+    ],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Default easing for state transitions and reveals. No bounce, no elastic." },
+      { "name": "duration-fast", "value": "180ms", "purpose": "State changes: hover, focus, press." },
+      { "name": "duration-reveal", "value": "600ms", "purpose": "Orchestrated hero / section entrances. Must have a prefers-reduced-motion fallback." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main call to action; vermilion fill, used sparingly.",
+      "html": "<button class=\"ds-btn-primary\">开始 / Get started</button>",
+      "css": ".ds-btn-primary { background: #EE4D2A; color: #FFFFFF; font-family: 'MiSans','PingFang SC',system-ui,sans-serif; font-weight: 700; font-size: 1rem; padding: 16px 32px; border: none; border-radius: 4px; box-shadow: 0 10px 30px -10px rgba(238,77,42,0.45); cursor: pointer; transition: background 180ms cubic-bezier(0.16,1,0.3,1), transform 180ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-primary:hover { background: #D63E1E; transform: translateY(-1px); } .ds-btn-primary:focus-visible { outline: 2px solid #191817; outline-offset: 3px; } .ds-btn-primary:active { transform: translateY(0); }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action; quiet outline on paper.",
+      "html": "<button class=\"ds-btn-ghost\">了解更多 / Learn more</button>",
+      "css": ".ds-btn-ghost { background: #FAFAF9; color: #191817; font-family: 'MiSans','PingFang SC',system-ui,sans-serif; font-weight: 600; font-size: 1rem; padding: 16px 32px; border: 1px solid #E2E0DD; border-radius: 4px; cursor: pointer; transition: border-color 180ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-ghost:hover { border-color: #191817; } .ds-btn-ghost:focus-visible { outline: 2px solid #191817; outline-offset: 3px; }"
+    },
+    {
+      "name": "Input Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Quiet inset field on surface; no vermilion.",
+      "html": "<input class=\"ds-input\" placeholder=\"你的邮箱 / your email\" />",
+      "css": ".ds-input { background: #F2F1EF; color: #191817; font-family: 'MiSans','PingFang SC',system-ui,sans-serif; font-size: 1rem; padding: 14px 16px; border: 1px solid #E2E0DD; border-radius: 4px; width: 100%; box-sizing: border-box; transition: border-color 180ms cubic-bezier(0.16,1,0.3,1); } .ds-input::placeholder { color: #55524C; } .ds-input:focus { outline: 2px solid #191817; outline-offset: 2px; border-color: #191817; }"
+    },
+    {
+      "name": "Media Tile",
+      "kind": "card",
+      "refersTo": "media-tile",
+      "description": "Signature evidence tile: full-bleed image/video with an Ink title beneath. Flat at rest, lifts on hover.",
+      "html": "<a class=\"ds-tile\" href=\"#\"><div class=\"ds-tile__media\"></div><span class=\"ds-tile__title\">2025 AI Builders Hackathon</span></a>",
+      "css": ".ds-tile { display: block; text-decoration: none; } .ds-tile__media { aspect-ratio: 4/3; border-radius: 8px; overflow: hidden; background: linear-gradient(135deg,#EE4D2A,#7C3AED 60%,#2563EB); transition: transform 180ms cubic-bezier(0.16,1,0.3,1), box-shadow 180ms cubic-bezier(0.16,1,0.3,1); } .ds-tile:hover .ds-tile__media { transform: scale(1.03); box-shadow: 0 8px 32px -8px rgba(25,24,23,0.14); } .ds-tile__title { display: block; margin-top: 12px; font-family: 'MiSans','PingFang SC',system-ui,sans-serif; font-weight: 600; font-size: 1.25rem; color: #191817; letter-spacing: -0.01em; }"
+    },
+    {
+      "name": "Nav Link",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Sticky-nav link; Ink-Soft at rest, Ink with a vermilion underline when active.",
+      "html": "<a class=\"ds-nav-link ds-nav-link--active\" href=\"#\">Skills</a>",
+      "css": ".ds-nav-link { font-family: 'MiSans','PingFang SC',system-ui,sans-serif; font-weight: 500; font-size: 0.9375rem; color: #55524C; text-decoration: none; padding-bottom: 4px; border-bottom: 1px solid transparent; transition: color 180ms cubic-bezier(0.16,1,0.3,1), border-color 180ms cubic-bezier(0.16,1,0.3,1); } .ds-nav-link:hover { color: #191817; } .ds-nav-link--active { color: #191817; border-bottom-color: #EE4D2A; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Confident Broadcast",
+    "overview": "The personal-IP surface of an operator at the frontier of AI and entrepreneurship — China-first, globally fluent, unmistakably ahead of the curve. The system reads like a bold keynote slide, not a résumé: near-black ink on clean off-white paper, oversized confident type, acres of air, and a single vivid vermilion that appears rarely enough to feel like a spotlight. Evidence carries the argument. It rejects the generic dark dashboard template it currently ships as, crypto-bro web3 aesthetics, cluttered link-in-bio walls, corporate blandness, and editorial-magazine cosplay. Because the audience is China-first, 中文 is designed for, not translated into.",
+    "keyCharacteristics": [
+      "Light, high-contrast: near-black ink on off-white paper.",
+      "Oversized, tight, confident grotesque headlines.",
+      "One vivid vermilion accent — rare by rule.",
+      "Generous, varied whitespace; editorial rhythm.",
+      "Bilingual by design; 中文 leads and reads native.",
+      "Flat by default; depth is a response to state, never decoration."
+    ],
+    "rules": [
+      { "name": "The One Spotlight Rule", "body": "Vermilion covers ≤ 15% of any given screen. If two vermilion elements compete in one viewport, one of them is wrong.", "section": "colors" },
+      { "name": "The Accent-Never-Body Rule", "body": "Vermilion is forbidden for body copy — it clears 3:1 (large/bold) but not 4.5:1. Body is Ink; secondary text is Ink Soft.", "section": "colors" },
+      { "name": "The True-White Rule", "body": "Paper stays at chroma ≈ 0. Never tint the background warm. Warmth lives in imagery and vermilion, never in a cream body bg.", "section": "colors" },
+      { "name": "The 中文-First-Class Rule", "body": "Never shrink Chinese to match a Latin scale. CJK gets its own comfortable size and ≈ 0.1 extra line-height. Set lang per block.", "section": "typography" },
+      { "name": "The No-Eyebrow Rule", "body": "No tiny uppercase tracked kicker above every section. One deliberate named label may be voice; repeating it as section grammar is forbidden.", "section": "typography" },
+      { "name": "The Flat-By-Default Rule", "body": "If a surface has a shadow at rest, delete it. Shadows are earned by state, never worn as decoration.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do lead with near-black Ink on off-white Paper and let oversized type carry the page.",
+      "Do treat 中文 as first-class: its own size, its own line-height, correct lang.",
+      "Do keep vermilion rare (≤ 15% of any screen) so it reads as a spotlight.",
+      "Do show evidence — real events, videos, skills, posts — instead of asserting influence.",
+      "Do stay flat at rest; earn shadow through state.",
+      "Do verify body ≥ 4.5:1 and CTA labels ≥ 3:1; ship a prefers-reduced-motion fallback for every animation."
+    ],
+    "donts": [
+      "Don't revert toward the generic dark shadcn/dashboard template — grayscale, card-in-card, no point of view.",
+      "Don't drift into crypto-bro web3 aesthetics: neon-on-black, gradient glow, glassmorphism, trading-terminal cosplay.",
+      "Don't build a cluttered Linktree / link-in-bio wall of equal-weight buttons and badges.",
+      "Don't settle into corporate-consultancy blandness — stock handshakes, safe blue, muted-slate minimalism.",
+      "Don't use editorial-magazine cosplay: display-serif + italic drop-caps + broadsheet grid.",
+      "Don't use vermilion for body text, tint the Paper warm, or nest cards.",
+      "Don't stack tiny uppercase tracked eyebrows above every section."
+    ]
+  }
+}
