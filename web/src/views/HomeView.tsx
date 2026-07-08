@@ -148,22 +148,38 @@ function Upcoming({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
               key={e.id}
               {...inView(i * 0.08)}
               href={e.href ?? "#/hackathons"}
-              className="group relative flex min-h-[220px] flex-col justify-end overflow-hidden rounded-lg p-6 text-white"
+              className="group relative flex min-h-[320px] flex-col justify-end overflow-hidden rounded-lg p-7 text-white"
               style={{ background: e.gradient }}
             >
-              <span className="absolute left-5 top-5 flex items-center gap-2 text-sm font-medium">
-                <span className="rounded-full bg-black/30 px-2.5 py-1 backdrop-blur">
+              {/* Luma event as the card background */}
+              {e.lumaSlug && (
+                <iframe
+                  src={`https://lu.ma/embed/event/${e.lumaSlug}/simple${e.tk ? `?tk=${e.tk}` : ""}`}
+                  title={e.title}
+                  loading="lazy"
+                  scrolling="no"
+                  tabIndex={-1}
+                  aria-hidden
+                  className="pointer-events-none absolute inset-x-0 top-0 w-full"
+                  style={{ height: 440, border: 0 }}
+                />
+              )}
+              {/* Legibility scrim over the iframe */}
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/45" />
+
+              <span className="absolute left-5 top-5 z-10 flex items-center gap-2 text-sm font-medium">
+                <span className="rounded-full bg-black/40 px-2.5 py-1 backdrop-blur">
                   {e.status === "upcoming" ? "即将举行" : "已举办"}
                 </span>
-                <span className="rounded-full bg-black/30 px-2.5 py-1 backdrop-blur">
+                <span className="rounded-full bg-black/40 px-2.5 py-1 backdrop-blur">
                   {e.date}
                 </span>
               </span>
-              <h3 className="font-display text-2xl font-bold">{e.title}</h3>
-              <p className="mt-1 text-white/85" lang="zh">
+              <h3 className="relative z-10 font-display text-3xl font-bold tracking-tight">{e.title}</h3>
+              <p className="relative z-10 mt-1 text-white/85" lang="zh">
                 {e.zhTitle} · {e.place}
               </p>
-              <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold">
+              <span className="relative z-10 mt-3 inline-flex items-center gap-1 text-sm font-semibold">
                 了解详情
                 <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
               </span>
